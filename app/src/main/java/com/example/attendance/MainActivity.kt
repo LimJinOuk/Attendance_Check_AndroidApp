@@ -3,6 +3,7 @@ package com.example.attendance
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -13,8 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
 import com.example.attendance.vm.MainViewModel
@@ -116,7 +119,28 @@ fun MainScreen(onGoAdmin: () -> Unit, vm: MainViewModel = viewModel()) {
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("출퇴근 체크") }) }
+        topBar = { TopAppBar(
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.jemin),
+                        contentDescription = "제민병원 로고",
+                        modifier = Modifier
+                            .size(64.dp)
+                            .padding(end = 8.dp)
+                    )
+
+                    Column {
+                        Text(
+                            text = "제민병원 출퇴근 기록 어플",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                }
+            }
+        ) }
     ) { padding ->
         Column(
             Modifier.padding(padding).padding(16.dp).fillMaxSize(),
@@ -131,13 +155,13 @@ fun MainScreen(onGoAdmin: () -> Unit, vm: MainViewModel = viewModel()) {
                     modifier = Modifier.weight(1f)
                 ) { Text("출근") }
 
-                Button(
-                    onClick = {
-                        vm.setMode(Mode.CHECKOUT)
-                        scope.launch { delay(50); focusRequester.requestFocus() }
-                    },
-                    modifier = Modifier.weight(1f)
-                ) { Text("퇴근") }
+//                Button(
+//                    onClick = {
+//                        vm.setMode(Mode.CHECKOUT)
+//                        scope.launch { delay(50); focusRequester.requestFocus() }
+//                    },
+//                    modifier = Modifier.weight(1f)
+//                ) { Text("퇴근") }
             }
 
             OutlinedButton(
